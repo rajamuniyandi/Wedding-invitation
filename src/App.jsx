@@ -4,12 +4,69 @@ import { FamilyBlessing } from './components/FamilyBlessing'
 import { InvitationHero } from './components/InvitationHero'
 import { PhotoGallery } from './components/PhotoGallery'
 import { WeddingHighlights } from './components/WeddingHighlights'
+import { getResponsiveBaseName } from './utils/responsiveImage'
+
+function getImageKey(path) {
+  if (typeof path !== 'string' || !path) {
+    return ''
+  }
+
+  return getResponsiveBaseName(path) ?? path
+}
+
+function collectUniqueImagePaths(paths, blockedPaths = []) {
+  const seen = new Set(blockedPaths.map(getImageKey).filter(Boolean))
+  const uniquePaths = []
+
+  paths.forEach((path) => {
+    const imageKey = getImageKey(path)
+
+    if (!imageKey || seen.has(imageKey)) {
+      return
+    }
+
+    seen.add(imageKey)
+    uniquePaths.push(path)
+  })
+
+  return uniquePaths
+}
+
+function collectUniqueImageObjects(images, blockedPaths = []) {
+  const seen = new Set(blockedPaths.map(getImageKey).filter(Boolean))
+  const uniqueImages = []
+
+  images.forEach((image) => {
+    const src = image?.src
+    const imageKey = getImageKey(src)
+
+    if (!imageKey || seen.has(imageKey)) {
+      return
+    }
+
+    seen.add(imageKey)
+    uniqueImages.push(image)
+  })
+
+  return uniqueImages
+}
 
 function normalizeInvitationData(source) {
+  const imageFrame = typeof source?.imageFrame === 'string' ? source.imageFrame : ''
+  const coupleImages = collectUniqueImageObjects(
+    Array.isArray(source?.coupleImages) ? source.coupleImages : [],
+    imageFrame ? [imageFrame] : [],
+  )
+  const galleryImages = collectUniqueImagePaths(
+    Array.isArray(source?.galleryImages) ? source.galleryImages : [],
+    [imageFrame, ...coupleImages.map((image) => image.src)],
+  )
+
   return {
     ...source,
-    coupleImages: Array.isArray(source?.coupleImages) ? source.coupleImages : [],
-    galleryImages: Array.isArray(source?.galleryImages) ? source.galleryImages : [],
+    imageFrame,
+    coupleImages,
+    galleryImages,
   }
 }
 

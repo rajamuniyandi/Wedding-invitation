@@ -34,11 +34,11 @@ export const invitationData = {
   ],
   galleryImages: [
     '/4A7A9876.JPG.jpeg',
-    '/4A7A9875.JPG.jpeg',
-    '/4A7A9866.JPG.jpeg',
     '/4A7A9863.JPG.jpeg',
     '/4A7A9872.JPG.jpeg',
-    '/4A7A9879.JPG.jpeg',
+    '/4A7A9861.JPG',
+    '/4A7A9864.JPG',
+    '/IMG-20260317-WA0025.jpg',
   ],
 }
 
