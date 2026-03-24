@@ -2,7 +2,10 @@ export function FamilyBlessing({ invitation }) {
   const hasCouplePair = invitation.groom && invitation.bride
 
   return (
-    <footer className="px-3 py-8 max-[380px]:px-2.5 max-[380px]:py-6 sm:px-6 sm:py-12 lg:px-10">
+    <section
+      aria-label="Family blessings"
+      className="px-3 py-8 max-[380px]:px-2.5 max-[380px]:py-6 sm:px-6 sm:py-12 lg:px-10"
+    >
       <div
         className="blessing-card reveal-up mx-auto max-w-5xl rounded-[1.6rem] border border-white/10 bg-[linear-gradient(135deg,#14346f_0%,#2158b3_52%,#56a7ff_100%)] px-4 py-7 text-center text-white shadow-[0_24px_80px_rgba(7,21,56,0.35)] max-[380px]:rounded-[1.25rem] max-[380px]:px-3 max-[380px]:py-6 sm:rounded-[2.25rem] sm:px-10 sm:py-10"
         style={{ '--reveal-delay': '120ms' }}
@@ -39,6 +42,6 @@ export function FamilyBlessing({ invitation }) {
           {invitation.day}, {invitation.date}
         </p>
       </div>
-    </footer>
+    </section>
   )
 }

@@ -3,6 +3,7 @@ import invitationDataSource from './data/invitationData'
 import { FamilyBlessing } from './components/FamilyBlessing'
 import { InvitationHero } from './components/InvitationHero'
 import { PhotoGallery } from './components/PhotoGallery'
+import { SiteFooter } from './components/SiteFooter'
 import { WeddingHighlights } from './components/WeddingHighlights'
 import { getResponsiveBaseName } from './utils/responsiveImage'
 
@@ -140,6 +141,7 @@ function App() {
       <WeddingHighlights invitation={invitation} />
       <PhotoGallery invitation={invitation} />
       <FamilyBlessing invitation={invitation} />
+      <SiteFooter />
     </main>
   )
 }
